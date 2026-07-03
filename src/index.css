@@ -1,0 +1,1282 @@
+/* ==========================================================================
+   TÓPICO 1: CONFIGURAÇÕES GLOBAIS, RESETS E TIPOGRAFIA
+   ========================================================================== */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #05050a;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: #00f5d4;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.8);
+}
+
+/* ==========================================================================
+   TÓPICO 2: COMPONENTE - HEADER UNIVERSAL (CABEÇALHO)
+   ========================================================================== */
+
+.main-header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  z-index: 9999;
+  background-color: rgba(5, 5, 10, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 245, 212, 0.08);
+}
+
+.header-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 40px;
+  padding: 12px 40px; 
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo h1 {
+  font-family: monospace;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0;
+  background: linear-gradient(90deg, #fff, #00f5d4);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #00f5d4;
+}
+
+.logo-icon {
+  font-size: 1.4rem;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-menu .nav-link {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-menu .nav-link:hover {
+  color: #00f5d4;
+  background: rgba(0, 245, 212, 0.04);
+  border-color: rgba(0, 245, 212, 0.4);
+  box-shadow: 0 0 12px rgba(0, 245, 212, 0.15);
+}
+
+.nav-menu .nav-link.active {
+  color: #05050a;
+  background: #00f5d4;
+  border-color: #00f5d4;
+  font-weight: bold;
+  box-shadow: 0 0 15px rgba(0, 245, 212, 0.4);
+}
+
+/* ==========================================================================
+   TÓPICO 3: COMPONENTE - ASTROTITLE BLOCK & BADGES
+   ========================================================================== */
+
+.astro-title-block {
+  margin-bottom: 20px;
+}
+
+.astro-metadata-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.astro-badge {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.badge-solarsystem {
+  background: rgba(255, 183, 3, 0.08);
+  border: 1px solid rgba(255, 183, 3, 0.3);
+  color: #ffb703;
+}
+
+.badge-extrasolar {
+  background: rgba(157, 78, 221, 0.1);
+  border: 1px solid rgba(157, 78, 221, 0.4);
+  color: #c77dff;
+}
+
+.badge-fiction {
+  background: rgba(255, 0, 127, 0.08);
+  border: 1px solid rgba(255, 0, 127, 0.3);
+  color: #ff007f;
+}
+
+.badge-default {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #cbd5e1;
+}
+
+.astro-franchise-text {
+  font-family: monospace;
+  font-size: 0.95rem;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.astro-display-name {
+  font-size: 3rem;
+  margin: 5px 0;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.astro-display-type {
+  font-size: 1.1rem;
+  color: #94a3b8;
+  margin: 0;
+  text-transform: capitalize;
+  font-weight: 300;
+  letter-spacing: 1.5px;
+}
+
+/* ==========================================================================
+   TÓPICO 4: ESTRUTURA DA PÁGINA PRINCIPAL (HOME - SCROLLYTELLING)
+   ========================================================================== */
+
+.home-page-container {
+  background-image: linear-gradient(rgba(5, 5, 10, 0.75), rgba(5, 5, 10, 0.75)), url('/assets/home-tela-de-fundo.png');
+  background-repeat: repeat;
+  background-size: auto;
+  background-attachment: fixed;
+  background-position: top left;
+  min-height: 100vh;
+  color: #fff;
+  position: relative;
+}
+
+.scrollytelling-container {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 120vh;
+}
+
+.astro-scrolly-track {
+  height: 280vh;
+  margin-bottom: -120vh;
+  position: relative;
+  width: 100%;
+}
+
+.astro-card-sticky-box {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  padding-top: 80px;
+  z-index: 1; 
+}
+
+.astro-card-sticky-box:has(.astro-card-content-fixed[style*="opacity"]) {
+  z-index: 2;
+}
+
+.astro-card-row-layout {
+  display: flex;
+  width: 85%;
+  max-width: 1100px;
+  height: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.astro-card-image-container {
+  width: 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.astro-image-scrolly {
+  max-width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 40px rgba(0, 245, 212, 0.15));
+}
+
+.astro-card-content-fixed {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  height: 100%;
+  transition: opacity 0.15s ease-out; 
+}
+
+.astro-short-desc {
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  margin: 25px 0;
+  border-left: 3px solid #ffb703;
+  padding-left: 15px;
+  line-height: 1.4;
+}
+
+.astro-card-footer {
+  display: flex;
+  gap: 16px;  
+  align-items: center;
+  margin-top: 20px;
+}
+
+.scroll-hint-container {
+  position: fixed;
+  bottom: 30px;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 9px !important;
+  z-index: 5000;
+  pointer-events: none;
+}
+
+.scroll-hint-container p {
+  color: #8191a8;
+  font-family: monospace;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+}
+
+.scroll-arrow {
+  color: #00f5d4;
+  font-size: 2.5rem;
+  text-shadow: 0 0 8px rgba(0, 245, 212, 0.5);
+}
+
+/* ==========================================================================
+   TÓPICO 5: TELEMETRIA LATERAL (BARRA PROGRESSIVA DA HOME)
+   ========================================================================== */
+
+.scrollytelling-telemetry-bar {
+  position: fixed;
+  right: 30px;
+  top: 50%; 
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  height: 95vh; 
+  justify-content: space-between;
+  z-index: 10000;
+  align-items: center;
+}
+
+.telemetry-line-track {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: -1;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.telemetry-line-progress {
+  width: 100%;
+  background: #00f5d4;
+  box-shadow: 0 0 10px #00f5d4;
+  height: 0%;
+  transition: height 0.3s ease-out;
+}
+
+.telemetry-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #05050a;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.telemetry-dot.active {
+  background: #00f5d4;
+  border-color: #00f5d4;
+  transform: scale(1.3);
+  box-shadow: 0 0 15px #00f5d4;
+}
+
+.dot-label {
+  position: absolute;
+  right: 25px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: monospace;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.telemetry-dot.active .dot-label,
+.telemetry-dot:hover .dot-label {
+  opacity: 1;
+  color: #00f5d4;
+}
+
+/* ==========================================================================
+   TÓPICO 6: ESTRUTURA DA PÁGINA DE DETALHES (DETAILS - VERTICAL)
+   ========================================================================== */
+
+.details-page-container {
+  padding-top: 60px;
+  box-sizing: border-box;
+  height: 100vh;
+  overflow: hidden;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.details-navigation-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: calc(100vh - 60px);
+  padding: 0 20px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.details-main-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30px;
+  width: 100%;
+  max-width: 1350px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 20px 10px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.nav-arrow {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 4rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  padding: 20px 10px;
+  z-index: 10;
+}
+
+.nav-arrow:hover {
+  color: #00f5d4;
+  transform: scale(1.2);
+  text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+}
+
+.details-media-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.astro-surface-image {
+  width: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  filter: drop-shadow(0 0 30px rgba(255, 245, 212, 0.05));
+}
+
+.details-info-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.details-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.astro-full-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 15px 0 25px 0;
+  text-align: justify;
+}
+
+.astro-data-table {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.astro-data-table h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: #ffb703;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.table-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-label {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.table-value {
+  color: #00f5d4;
+  font-family: monospace;
+  font-size: 1.05rem;
+}
+
+.astro-moons-section h3 {
+  font-size: 1.1rem;
+  color: #00f5d4;
+  margin-bottom: 12px;
+}
+
+.moons-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.moon-item {
+  background: rgba(0, 245, 212, 0.05);
+  border: 1px solid rgba(0, 245, 212, 0.2);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+.astro-curiosity-box {
+  background: rgba(255, 183, 3, 0.05);
+  border-left: 4px solid #ffb703;
+  padding: 20px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 20px;
+}
+
+.astro-curiosity-box h4 {
+  margin: 0 0 8px 0;
+  color: #ffb703;
+  font-size: 1rem;
+}
+
+.astro-curiosity-box p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   TÓPICO 7: ESTRUTURA DO SIMULADOR INTERPLANETÁRIO (SIMULATOR)
+   ========================================================================== */
+
+.simulator-page-container {
+  padding-top: 100px;
+  box-sizing: border-box;
+  min-height: 100vh;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  background-image: linear-gradient(rgba(5, 5, 10, 0.85), rgba(5, 5, 10, 0.85)), url('/assets/simulador-tela-de-fundo.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.simulator-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.simulator-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(0, 245, 212, 0.15);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 40px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 580px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 245, 212, 0.03);
+  box-sizing: border-box;
+}
+
+.simulator-box h2 {
+  margin-top: 0;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.simulator-subtitle {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.simulator-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-family: monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffb703;
+}
+
+.form-group select {
+  background: rgba(5, 5, 10, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2300f5d4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+}
+
+.form-group select:focus {
+  border-color: #00f5d4;
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.2);
+  background-color: rgba(5, 5, 10, 0.9);
+}
+
+.form-group select option {
+  background: #0d0d1a;
+  color: #e2e8f0;
+}
+
+.btn-calculate {
+  background: transparent;
+  border: 1px solid #00f5d4;
+  color: #00f5d4;
+  padding: 14px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 10px;
+}
+
+.btn-calculate:hover:not(:disabled) {
+  background: #00f5d4;
+  color: #05050a;
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.4);
+}
+
+.btn-calculate:disabled {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.2);
+  cursor: not-allowed;
+}
+
+.simulator-loader {
+  margin-top: 25px;
+  padding: 15px;
+  background: rgba(255, 183, 3, 0.03);
+  border-left: 3px dashed #ffb703;
+  border-radius: 0 6px 6px 0;
+  font-family: monospace;
+  font-size: 0.85rem;
+  animation: pulseLoader 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseLoader {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.simulator-result-box {
+  margin-top: 25px;
+  padding: 24px;
+  background: rgba(0, 245, 212, 0.02) !important;
+  border: 1px solid rgba(0, 245, 212, 0.3) !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 245, 212, 0.05);
+}
+
+.simulator-result-box h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  color: #00f5d4;
+  letter-spacing: 0.5px;
+}
+
+.simulator-result-box p {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin: 0 0 15px 0;
+}
+
+.time-highlight {
+  font-family: monospace;
+  font-size: 2.2rem !important;
+  font-weight: 800 !important;
+  margin: 20px 0 !important;
+  color: #00f5d4 !important;
+  text-shadow: 0 0 15px rgba(0, 245, 212, 0.3);
+  text-align: center;
+}
+
+.tooltip-explanation {
+  font-family: monospace;
+  font-size: 0.75rem !important;
+  color: #64748b !important;
+}
+
+/* ==========================================================================
+   TÓPICO 8: COMPONENTE - COSMOBUTTON (BOTÃO UNIVERSAL)
+   ========================================================================== */
+
+.cosmo-button {
+  background: transparent;
+  border: 1px solid #00f5d4;
+  color: #00f5d4;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.cosmo-button:hover {
+  background: #00f5d4;
+  color: #05050a;
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.4);
+}
+
+/* ==========================================================================
+   TÓPICO 9: COMPONENTE - AUDIO CONTROLLER (CONTROLADOR DE TRILHA)
+   ========================================================================== */
+
+.audio-controller-wrapper {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  z-index: 10000;
+}
+
+.audio-cosmo-btn {
+  background: rgba(5, 5, 10, 0.7);
+  border: 1px solid rgba(0, 245, 212, 0.2);
+  backdrop-filter: blur(8px);
+  color: #64748b;
+  padding: 10px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.audio-text-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.5;
+  max-width: 40px;
+}
+
+.audio-cosmo-btn:hover {
+  border-color: #00f5d4;
+  color: #00f5d4;
+  box-shadow: 0 0 15px rgba(0, 245, 212, 0.2);
+}
+
+.audio-cosmo-btn.is-playing {
+  color: #00f5d4;
+  border-color: rgba(0, 245, 212, 0.4);
+  animation: audioPulse 2s infinite ease-in-out;
+}
+
+.audio-cosmo-btn.is-playing .audio-icon {
+  text-shadow: 0 0 8px #00f5d4;
+}
+
+@keyframes audioPulse {
+  0% { box-shadow: 0 0 12px rgba(0, 245, 212, 0.1); }
+  50% { box-shadow: 0 0 20px rgba(0, 245, 212, 0.3); border-color: #00f5d4; }
+  100% { box-shadow: 0 0 12px rgba(0, 245, 212, 0.1); }
+}
+
+.audio-icon {
+  font-size: 1.5rem;
+}
+
+/* ==========================================================================
+   TÓPICO 10: PÁGINA - NOT FOUND (404)
+   ========================================================================== */
+
+.not-found-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.not-found-box {
+  text-align: center;
+  max-width: 500px;
+  background: rgba(5, 5, 10, 0.8);
+  border: 1px solid rgba(255, 75, 75, 0.2);
+  padding: 40px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.not-found-icon {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 20px;
+  animation: floatWarning 3s ease-in-out infinite;
+}
+
+.not-found-box h2 {
+  color: #ffffff;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.not-found-box p {
+  color: #94a3b8;
+  font-size: 1rem;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+@keyframes floatWarning {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ==========================================================================
+   TÓPICO 11: RESPONSIVIDADE GLOBAL (APENAS TABLETS E MOBILE)
+   ========================================================================== */
+
+.mobile-menu-trigger, .mobile-telemetry-drawer {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   11.1 - APLICAÇÃO PARA TABLETS E CELULARES (Telas de 1024px para baixo)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .scrollytelling-telemetry-bar {
+    display: none !important;
+  }
+
+  .main-header {
+    z-index: 13000 !important;
+    background-color: rgba(5, 5, 10, 0.95);
+  }
+
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    padding: 10px 20px;
+    box-sizing: border-box;
+  }
+
+  .header-container .logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 12000;
+  }
+
+  .mobile-menu-trigger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 14000;
+    padding: 10px 0;
+  }
+
+  .mobile-menu-trigger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: #00f5d4;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .left-trigger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .left-trigger.active span:nth-child(2) { opacity: 0; }
+  .left-trigger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .right-trigger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .right-trigger.active span:nth-child(2) { opacity: 0; }
+  .right-trigger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* MENU DA ESQUERDA (Navegação de Páginas) */
+  .nav-menu {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: -100%; 
+    width: 280px;
+    height: 100vh;
+    background: rgba(11, 13, 23, 0.98);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 80px 24px 30px 24px; 
+    gap: 15px;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-right: 1px solid rgba(0, 245, 212, 0.15);
+    z-index: 12500; 
+    overflow-y: auto; 
+  }
+
+  .nav-menu.mobile-open {
+    left: 0; 
+  }
+
+  .nav-link {
+    width: 100%;
+    text-align: left;
+    padding: 14px;
+    background: none;
+    border: none;
+    font-size: 1.05rem;
+  }
+
+  /* MENU DA DIREITA (Atalhos de Telemetria dos Astros) */
+  #root .mobile-telemetry-drawer {
+    display: flex !important;
+    position: fixed !important;
+    top: 0 !important; 
+    right: -100%; 
+    width: 280px !important;
+    height: 100vh !important; 
+    background: rgba(5, 5, 10, 0.98) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    flex-direction: column !important;
+    padding: 80px 24px 20px 24px !important;
+    gap: 10px !important;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border-left: 1px solid rgba(0, 245, 212, 0.15) !important;
+    z-index: 12500 !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  #root .mobile-telemetry-drawer.mobile-open {
+    right: 0 !important; 
+  }
+
+  .drawer-title {
+    color: #64748b;
+    font-size: 0.75rem;
+    font-family: monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 8px;
+  }
+
+  .drawer-shortcut-btn {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(0, 245, 212, 0.05);
+    color: #ffffff;
+    padding: 12px 16px;
+    text-align: left;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .drawer-shortcut-btn:active {
+    background: rgba(0, 245, 212, 0.12);
+    color: #00f5d4;
+    border-color: #00f5d4;
+  }
+
+  .astro-card-row-layout {
+    flex-direction: column; 
+    gap: 0px !important;    
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .astro-card-image-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 5px; 
+  }
+
+  .astro-image-scrolly {
+    max-height: 28vh !important; 
+    width: auto;
+    object-fit: contain;
+  }
+
+  .astro-card-content-fixed {
+    width: 100%;
+    margin-top: -10px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .astro-card-footer {
+    flex-direction: column; 
+    width: 100%;
+    gap: 12px;
+    margin-top: 15px;
+    align-items: center; 
+  }
+
+  .astro-card-footer button {
+    width: 100%; 
+    max-width: 280px; 
+    box-sizing: border-box;
+  }
+  
+  .details-header-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .details-header-row .astro-title-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 0;
+  }
+  
+  .details-header-row .astro-metadata-line {
+    justify-content: center;
+  }
+
+  .details-header-row .cosmo-button {
+    width: auto;
+    min-width: 200px;
+    max-width: 280px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+
+  .details-navigation-wrapper {
+    padding: 0 10px;
+    position: relative;
+  }
+
+  .details-main-layout {
+    gap: 20px;
+    padding: 15px 5px;
+  }
+
+  .nav-arrow {
+    font-size: 2.8rem;
+    padding: 10px 5px;
+  }
+
+  .astro-display-name {
+    font-size: 2.2rem; 
+  }
+
+  .astro-full-description {
+    font-size: 1rem;
+    text-align: left; 
+    line-height: 1.5;
+    margin: 10px 0 20px 0;
+  }
+
+  .astro-data-table {
+    padding: 15px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .astro-data-table .data-row, 
+  .astro-data-table tr {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .astro-data-table .data-label,
+  .astro-data-table td:first-child {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .astro-data-table .data-value,
+  .astro-data-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+    color: #00f5d4;
+  }
+
+  .audio-controller-wrapper {
+    z-index: 10000; 
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11.2 - AJUSTES EXCLUSIVOS PARA DISPOSITIVOS MÓVEIS PEQUENOS (Celulares)
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  #root .details-page-container {
+    overflow-y: auto !important; 
+    height: auto !important;
+    padding-bottom: 100px !important; 
+  }
+  
+  .details-navigation-wrapper {
+    height: auto;
+    min-height: calc(100vh - 60px);
+    align-items: stretch;
+  }
+
+  .nav-arrow {
+    position: fixed !important;
+    top: 50% !important; 
+    transform: translateY(-50%);
+    background: rgba(5, 5, 10, 0.7) !important;
+    backdrop-filter: blur(4px);
+    border-radius: 6px;
+    padding: 8px 12px !important;
+    font-size: 2rem !important;
+    z-index: 11000;
+  }
+  .arrow-left { left: 8px; }
+  .arrow-right { right: 8px; }
+
+  .details-main-layout {
+    width: calc(100% - 60px);
+    margin: 0 auto;
+  }
+
+  .scroll-hint-container p {
+    font-size: 1.1rem !important; /* Diminui o texto sutilmente no celular */
+  }
+  
+  .scroll-arrow {
+    font-size: 1.8rem !important; /* Diminui a seta para harmonizar */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11.3 - AJUSTES EXCLUSIVOS PARA TABLETS (Entre 601px e 1024px)
+   ========================================================================== */
+@media (min-width: 601px) and (max-width: 1024px) {
+  
+  #root .details-page-container {
+    overflow-y: auto !important; 
+    height: auto !important;
+    padding-bottom: 100px !important; 
+  }
+
+  #root .astro-card-row-layout {
+    max-width: 100% !important;
+    gap: 0px !important;
+    margin: 0 auto !important;
+    flex-direction: column !important; 
+  }
+
+  #root .astro-card-image-container {
+    width: 100% !important;
+    max-height: none !important; 
+    display: flex !important;
+    justify-content: center !important;
+    margin-bottom: 20px !important;
+  }
+
+  #root .astro-image-scrolly,
+  #root .astro-card-image-container img,
+  #root .astro-card-sticky-box img {
+    width: 65vw !important;      
+    height: 65vw !important;     
+    max-width: 550px !important;
+    max-height: 550px !important;
+    min-width: 350px !important;
+    object-fit: contain !important;
+    margin: 0 auto;
+  }
+
+  #root .astro-card-content-fixed h2 {
+    font-size: 3.5rem !important; 
+    margin-bottom: 15px !important;
+  }
+
+  #root .astro-card-content-fixed p {
+    font-size: 1.5rem !important; 
+    line-height: 1.6 !important;
+    max-width: 600px !important;
+    margin: 0 auto !important;
+  }
+  
+  #root .astro-card-footer {
+    flex-direction: row !important;
+    justify-content: center !important;
+    gap: 25px !important;
+    margin-top: 25px !important;
+  }
+
+  #root .astro-card-footer button,
+  #root .astro-card-footer a {
+    font-size: 1.2rem !important;
+    padding: 14px 28px !important;
+    max-width: 250px !important;
+  }
+}
